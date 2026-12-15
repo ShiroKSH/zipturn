@@ -24,4 +24,4 @@ Keep related code, tests and documentation together. Please leave version change
 - Verify a Windows build and archive variant that has limited test coverage. Record the tool version, compression method and result.
 - Improve a Russian or English error message so it tells the user what happened to their files and what they can do next.
 
-Keep discussion specific and respectful. Contributions to Zipturn are distributed under the project's [MIT license](LICENSE).
+Please follow the [community guidelines](CODE_OF_CONDUCT.md). Contributions to Zipturn are distributed under the project's [MIT license](LICENSE).
