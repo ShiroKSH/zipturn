@@ -47,6 +47,6 @@ jobs:
       - name: Compile the Windows app
         run: cargo build --release --locked
       - name: Run archive and Explorer tests
-        run: cargo test --release --locked
+        run: cargo test --release --locked --no-fail-fast
       - name: Check all targets
         run: cargo clippy --release --locked --all-targets -- -D warnings

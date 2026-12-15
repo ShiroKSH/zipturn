@@ -199,7 +199,12 @@ mod tests {
             ReleaseStgMedium(&mut raw);
             drop(data);
             OleUninitialize();
-            assert_eq!(result, paths);
+            assert_eq!(result.len(), paths.len());
+            for (received, expected) in result.iter().zip(&paths) {
+                // Explorer expands 8.3 aliases that can appear in the Windows temp path.
+                assert_eq!(received.file_name(), expected.file_name());
+                assert_eq!(fs::canonicalize(received)?, fs::canonicalize(expected)?);
+            }
         }
         Ok(())
     }
