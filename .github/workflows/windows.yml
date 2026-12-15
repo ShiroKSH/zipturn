@@ -1,0 +1,52 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "assets/**"
+      - "tests/**"
+      - "examples/**"
+      - "Cargo.*"
+      - "rust-toolchain.toml"
+      - "build.rs"
+      - "LICENSE"
+      - "THIRD_PARTY_NOTICES.txt"
+      - ".github/workflows/windows.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Rust on Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchain and checks
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          rustup component add clippy rustfmt
+          rustc --version
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Compile the Windows app
+        run: cargo build --release --locked
+      - name: Run archive and Explorer tests
+        run: cargo test --release --locked
+      - name: Check all targets
+        run: cargo clippy --release --locked --all-targets -- -D warnings

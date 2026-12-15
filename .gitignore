@@ -1,0 +1,8 @@
+/target/
+*.pdb
+/dist/
+.env
+.env.*
+!.env.example
+.vs/
+*.user
